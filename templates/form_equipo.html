@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>
+            {% if equipo %}
+                Editar Equipo
+            {% else %}
+                Nuevo Equipo
+            {% endif %}
+        </h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control" name="nombre" required
+                       value="{{ equipo.nombre if equipo else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Estado</label>
+                <select class="form-select" name="estado" required>
+                    <option value="Disponible" 
+                            {% if equipo and equipo.estado == 'Disponible' %}selected{% endif %}>
+                            Disponible
+                    </option>
+                    <option value="En préstamo" 
+                            {% if equipo and equipo.estado == 'En préstamo' %}selected{% endif %}>
+                            En préstamo
+                    </option>
+                    <option value="Mantenimiento" 
+                            {% if equipo and equipo.estado == 'Mantenimiento' %}selected{% endif %}>
+                            Mantenimiento
+                    </option>
+                    <option value="Dañado" 
+                            {% if equipo and equipo.estado == 'Dañado' %}selected{% endif %}>
+                            Dañado
+                    </option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Ubicación</label>
+                <input type="text" class="form-control" name="ubicacion" required
+                       value="{{ equipo.ubicacion if equipo else '' }}">
+            </div>
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <a href="{{ url_for('equipos') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

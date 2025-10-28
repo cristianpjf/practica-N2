@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Reportes</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h3>Uso por Usuario</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Cargo</th>
+                            <th>Total Préstamos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in reporte_uso %}
+                        <tr>
+                            <td>{{ item.nombre }}</td>
+                            <td>{{ item.cargo }}</td>
+                            <td><span class="badge bg-primary">{{ item.total_prestamos }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3>Equipos Más Prestados</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Equipo</th>
+                            <th>Veces Prestado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in equipos_populares %}
+                        <tr>
+                            <td>{{ item.nombre }}</td>
+                            <td><span class="badge bg-success">{{ item.veces_prestado }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

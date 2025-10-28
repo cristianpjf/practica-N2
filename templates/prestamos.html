@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Préstamos</h1>
+<a href="{{url_for('nuevo_prestamo')}}" class="btn btn-success mb-2">Nuevo Préstamo</a>
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Fecha Préstamo</th>
+            <th>Fecha Devolución</th>
+            <th>Equipo</th>
+            <th>Usuario</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in prestamos %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.fecha_prestamo }}</td>
+            <td>{{ item.fecha_devolucion if item.fecha_devolucion else 'Pendiente' }}</td>
+            <td>{{ item.equipo }}</td>
+            <td>{{ item.usuario }}</td>
+            <td>
+                {% if item.fecha_devolucion %}
+                    <span class="badge bg-success">Devuelto</span>
+                {% else %}
+                    <span class="badge bg-warning">Prestado</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not item.fecha_devolucion %}
+                    <a href="{{ url_for('devolver_prestamo',id=item.id) }}" class="btn btn-success btn-sm">Devolver</a>
+                {% endif %}
+                <a href="{{ url_for('eliminar_prestamo',id=item.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

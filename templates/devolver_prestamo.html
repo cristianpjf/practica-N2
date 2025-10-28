@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h2>Devolver Equipo</h2>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <h5>Información del Préstamo</h5>
+            <p><strong>Equipo:</strong> {{ prestamo.equipo }}</p>
+            <p><strong>Usuario:</strong> {{ prestamo.usuario }}</p>
+            <p><strong>Fecha Préstamo:</strong> {{ prestamo.fecha_prestamo }}</p>
+        </div>
+        
+        <form action="" method="POST">
+            <p>¿Confirmar devolución del equipo?</p>
+            <button type="submit" class="btn btn-success">Confirmar Devolución</button>
+            <a href="{{ url_for('prestamos') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
